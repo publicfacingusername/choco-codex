@@ -3,10 +3,10 @@ $ErrorActionPreference = 'Stop'
 $toolsDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 $exePath = Join-Path $toolsDir 'codex.exe'
 
-$urlX64 = 'https://github.com/openai/codex/releases/download/rust-v0.173.0/codex-x86_64-pc-windows-msvc.exe'
-$checksumX64 = 'CA2AD541683B3743E62BC3FB8B4D226BB4B88B555314E902A9851B45DD5FCAF7'
-$urlArm64 = 'https://github.com/openai/codex/releases/download/rust-v0.173.0/codex-aarch64-pc-windows-msvc.exe'
-$checksumArm64 = '5B9F4BD998AA1E88C8DD5FAE2EC4F07C5AB9037F32C9E91861E9A1BB06AF7233'
+$urlX64 = 'https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-x86_64-pc-windows-msvc.exe'
+$checksumX64 = '943AD74573CE3D54E8D052600CE1A43E2AEEBA8B9622743915EC4505C94409C4'
+$urlArm64 = 'https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-aarch64-pc-windows-msvc.exe'
+$checksumArm64 = 'C04346A227C6331CE94F60BB1F446D689C985CC0D9E5DA217015311DF6529415'
 
 $arch = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
 switch ($arch) {
@@ -27,6 +27,7 @@ Get-ChocolateyWebFile -PackageName $env:ChocolateyPackageName `
   -ChecksumType 'sha256'
 
 Install-BinFile -Name 'codex' -Path $exePath
+
 
 
 
